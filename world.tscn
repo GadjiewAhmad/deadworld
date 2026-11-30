@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cyj4wryitqhta"]
+
+[ext_resource type="Script" uid="uid://bl1fdtqffn38l" path="res://player.gd" id="1_f3sb7"]
+[ext_resource type="PackedScene" uid="uid://beywrxnw0p73p" path="res://zombie.tscn" id="2_fj7yv"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ftegy"]
+
+[sub_resource type="Sky" id="Sky_nmcah"]
+sky_material = SubResource("ProceduralSkyMaterial_ftegy")
+
+[sub_resource type="Environment" id="Environment_o2ixv"]
+background_mode = 2
+sky = SubResource("Sky_nmcah")
+fog_enabled = true
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o2ixv"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_o2ixv"]
+size = Vector3(0.1, 0.15, 0.6)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_o2ixv"]
+vertices = PackedVector3Array(-39.511528, 0.9684408, -39.51872, -39.511528, 0.9684408, 39.48128, 39.488472, 0.9684408, 39.48128, 39.488472, 0.9684408, -39.51872)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
+[node name="world" type="Node3D" unique_id=1105484615]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2075794661]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=53467387]
+environment = SubResource("Environment_o2ixv")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=809821483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+script = ExtResource("1_f3sb7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1401165782]
+shape = SubResource("CapsuleShape3D_o2ixv")
+
+[node name="Head" type="Node3D" parent="Player" unique_id=1468640926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=233627926]
+
+[node name="RayCast3D" type="RayCast3D" parent="Player/Head/Camera3D" unique_id=326008428]
+target_position = Vector3(0, 0, -50)
+
+[node name="WeaponHolder" type="Node3D" parent="Player/Head/Camera3D" unique_id=1232498353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.25, -0.5)
+
+[node name="Gunmesh" type="MeshInstance3D" parent="Player/Head/Camera3D/WeaponHolder" unique_id=929379548]
+mesh = SubResource("BoxMesh_o2ixv")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1314041128]
+
+[node name="Crosshair" type="ColorRect" parent="HUD" unique_id=1625600059]
+anchors_preset = -1
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1032431579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5746974, -0.50317156, 0.9022479)
+navigation_mesh = SubResource("NavigationMesh_o2ixv")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D" unique_id=301255550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011529565, -0.03155923, -0.018718481)
+use_collision = true
+size = Vector3(80, 1, 80)
+
+[node name="Zombie" parent="." unique_id=1495315469 instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2513454, 0.33999813, -1.2733071)

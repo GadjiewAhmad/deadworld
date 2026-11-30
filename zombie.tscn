@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://beywrxnw0p73p"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o2ixv"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_o2ixv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nmcah"]
+albedo_color = Color(0.14509805, 0.6627451, 0, 1)
+
+[node name="Zombie" type="CharacterBody3D" unique_id=1495315469]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1781716269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_o2ixv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=68688664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_o2ixv")
+surface_material_override/0 = SubResource("StandardMaterial3D_nmcah")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1038281264]
